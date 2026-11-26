@@ -17,6 +17,10 @@ El sitio sincroniza las marcas de Juan con un Worker propio (`sync/worker.js`, e
 
 El sitio muestra una frase por día desde un lote guardado en la nube (privado). Para renovarlo seguí la sección "Frases sugeridas" de `actualizacion/INSTRUCCIONES.md`. Cada frase tiene que estar verificada contra una fuente que la cite textualmente. Un aviso diario (tarea de Windows + ntfy) avisa a Juan cuando quedan pocas frases; si te lo menciona, renová el lote.
 
+## Revisión de mejoras
+
+El agente `subrayados-usuario` (`.claude/agents/`) usa el sitio como lo haría Juan, mira sus datos reales y propone mejoras solo si valen la pena (puede decir que no hay ninguna). Usalo cuando Juan pida evaluar el sitio. Solo lee: no modifica, no publica ni escribe en la nube.
+
 ## Si Juan trae citas nuevas
 
 Seguí al pie de la letra **`actualizacion/INSTRUCCIONES.md`**. Cubre dos entradas:

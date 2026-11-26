@@ -19,7 +19,7 @@ if (!key) { console.error('Falta la clave: definí SYNC_KEY o creá sync-clave.t
 fetch(URL_SYNC, { method: 'POST', headers: { authorization: 'Bearer ' + key, 'content-type': 'application/json' }, body: '{"entries":{}}' })
   .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
   .then(function (d) {
-    var out = { mias: [], ocultas: [], fav: [], uso: {}, temas: {}, sugf: {} };
+    var out = { mias: [], ocultas: [], fav: [], uso: {}, temas: {}, sugf: {}, leidas: {}, lreset: 0 };
     Object.keys(d.entries).forEach(function (k) {
       var e = d.entries[k], i = k.indexOf(':'), kind = i < 0 ? k : k.slice(0, i), id = k.slice(i + 1);
       if (kind === 'mia' && e.v) out.mias.push(e.v);
@@ -28,8 +28,11 @@ fetch(URL_SYNC, { method: 'POST', headers: { authorization: 'Bearer ' + key, 'co
       else if (kind === 'uso' && e.v && e.v.length) out.uso[id] = e.v;
       else if (kind === 'temas' && e.v) out.temas[id] = e.v;
       else if (kind === 'sugf' && e.v) out.sugf[id] = e.v;
+      else if (kind === 'leidas' && e.v) { Object.keys(e.v).forEach(function (x) { if (e.v[x] > 0) out.leidas[x] = e.v[x]; }); }
+      else if (kind === 'lreset' && e.v) out.lreset = e.v;
     });
+    Object.keys(out.leidas).forEach(function (x) { if (out.leidas[x] <= out.lreset) delete out.leidas[x]; });
     process.stdout.write(JSON.stringify(out, null, 1) + '\n');
-    console.error('Nube: ' + out.mias.length + ' citas agregadas, ' + out.ocultas.length + ' borradas, ' + out.fav.length + ' favoritas.');
+    console.error('Nube: ' + out.mias.length + ' citas agregadas, ' + out.ocultas.length + ' borradas, ' + out.fav.length + ' favoritas, ' + Object.keys(out.leidas).length + ' leídas.');
   })
   .catch(function (e) { console.error('No se pudo leer la nube: ' + e.message); process.exit(1); });
