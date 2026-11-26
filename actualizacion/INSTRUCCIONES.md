@@ -76,6 +76,8 @@ El sitio muestra una vez por día, arriba de la lista principal, una frase suger
 5. **Armá el lote** `actualizacion/sugerencias/lote-N.json` con la forma `{ "lote": "L2-AAAA-MM", "generado": "AAAA-MM-DD", "items": [ { "id": "S2-nombre", "x": "texto", "a": "autor", "o": "obra", "u": "enlace a la fuente", "t": ["ia","dec"], "p": "Porque subrayás sobre …", "tr": 1, "e": "original" } ] }`. Los ids tienen que ser únicos y distintos de los de lotes anteriores (cambiá el prefijo `S1-`, `S2-`…). Entre 25 y 40 frases, mezcladas.
 6. **Publicalo:** `node actualizacion/sugerencias/publicar.js actualizacion/sugerencias/lote-N.json`. Reemplaza al lote anterior; las respuestas de Juan se conservan por id.
 
+**Aviso automático:** una tarea de Windows (`MisSubrayados-AvisoSugerencias`, todos los días a las 9:00, solo en la PC principal) corre `actualizacion/sugerencias/aviso.js`. Cuando quedan 3 frases o menos, y otra vez cuando se acaban, manda un aviso al celular de Juan por ntfy (mismo canal que LinkedIn, vía `linkedin/notify.py`). Si Juan dice que le llegó el aviso, renová el lote con los pasos de arriba; al publicar un lote nuevo el aviso se reinicia solo. Para ver cuántas quedan: `node actualizacion/sugerencias/aviso.js --ver`. Los avisos son genéricos: no pongas citas ni datos personales en ellos.
+
 Reglas: nunca inventes ni "mejores" una cita; si no la podés verificar, no va. Los `lote-*.json` están ignorados por git (no se suben). Si Juan guarda una sugerencia, queda como cita suya pendiente (con la fuente en la nota): al consolidar, tratala como las otras citas agregadas.
 
 ## Flujo (seguilo en este orden)
