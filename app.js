@@ -33,7 +33,7 @@ function saveMias() { LS.set('mias', MIAS); }
 var SYNC_URL = LS.get('syncurl', 'https://subrayados-sync.juanmartinatencio.workers.dev/sync');   // 'syncurl' solo se usa para pruebas
 var SYNC = { key: LS.get('synckey', ''), busy: false, dirty: false, last: LS.get('lastsync', 0), err: '' };
 var TS = LS.get('ts', {});
-var APP_VER = 'v10';
+var APP_VER = 'v11';
 var SUGS = LS.get('sugs', null);         // lote de frases sugeridas (llega desde la nube)
 var SUGF = LS.get('sugf', {});           // id de frase -> 'vista' | 'guardada' | 'otra' | 'no'
 var SUGD = LS.get('sugdia', { fecha: '', id: '', cerrada: false });   // frase de hoy en este dispositivo
@@ -956,14 +956,19 @@ function sugSetF(id, v) { SUGF[id] = v; saveSug(); touch('sugf:' + id); }
 function sugCard() {
   if (!SUGS || !SUGS.items) return '';
   var h = hoy();
-  if (SUGD.fecha !== h) {   // primera vez del día: se elige una frase que no se mostró antes
+  if (SUGD.fecha !== h || (!SUGD.id && sugNext())) {   // primera vez del día, o llegó un lote nuevo: se elige una frase que no se mostró antes
     var n = sugNext();
     SUGD = { fecha: h, id: n ? n.id : '', cerrada: !n };
     if (n) sugSetF(n.id, 'vista');
     saveSug();
   }
   if (SUGD.cerrada || !SUGD.id) return '';
-  var it = sugItem(SUGD.id); if (!it) return '';
+  var it = sugItem(SUGD.id);
+  if (!it && SUGD.id && !SUGD.cerrada) {   // la frase de hoy era de un lote anterior: se toma una del lote actual
+    var n2 = sugNext();
+    if (n2) { SUGD = { fecha: h, id: n2.id, cerrada: false }; sugSetF(n2.id, 'vista'); saveSug(); it = n2; }
+  }
+  if (!it) return '';
   var fuente = esc(it.a) + (it.o ? ', <i>' + esc(it.o) + '</i>' : '') + (it.tr ? ' · traducción propia' : '') +
     ' · <a href="' + esc(it.u) + '" target="_blank" rel="noopener noreferrer">ver fuente</a>';
   return '<aside class="sug" aria-label="Frase sugerida para hoy">' +

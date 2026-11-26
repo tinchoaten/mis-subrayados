@@ -1,6 +1,6 @@
 /* Funciona sin conexión: guarda los archivos y los actualiza en segundo plano.
    Al instalarse una versión nueva baja todo de la red (sin usar copias viejas del navegador) y recarga las pantallas abiertas. */
-var CACHE = 'subrayados-v10';
+var CACHE = 'subrayados-v11';
 var FILES = ['./', 'index.html', 'styles.css', 'app.js', 'data.js', 'manifest.webmanifest', 'icon.svg', 'icon-192.png', 'icon-512.png'];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) {
