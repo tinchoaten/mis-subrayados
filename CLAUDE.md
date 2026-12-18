@@ -15,7 +15,7 @@ El sitio sincroniza las marcas de Juan con un Worker propio (`sync/worker.js`, e
 
 ## Frases sugeridas
 
-El sitio muestra una frase por día desde un lote guardado en la nube (privado). Para renovarlo seguí la sección "Frases sugeridas" de `actualizacion/INSTRUCCIONES.md`. Cada frase tiene que estar verificada contra una fuente que la cite textualmente. Un aviso diario (tarea de Windows + ntfy) avisa a Juan cuando quedan pocas frases; si te lo menciona, renová el lote.
+El sitio muestra una frase por día desde un lote guardado en la nube (privado). Para renovarlo seguí la sección "Frases sugeridas" de `actualizacion/INSTRUCCIONES.md`. Cada frase tiene que estar verificada contra una fuente que la cite textualmente. Un aviso diario desde la nube (Worker de Cloudflare + ntfy) avisa a Juan cuando quedan pocas frases; si te lo menciona, renová el lote.
 
 ## Revisión de mejoras
 
